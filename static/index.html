@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeHer | Women's Safety Companion</title>
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    ♥ <b>SafeHer</b>
+    <small>Connectivity-resilient safety companion</small>
+  </div>
+  <span id="net">DEMO MODE</span>
+</header>
+
+<div class="layout">
+
+  <nav>
+    <button class="active" data-page="home">Overview</button>
+    <button data-page="map">360° Illumination Map</button>
+    <button data-page="tracking">Live Tracking</button>
+    <button data-page="risk">Risk Monitor</button>
+    <button data-page="history">Movement History</button>
+    <button data-page="guardian">Guardian</button>
+    <button data-page="reports">Community Reports</button>
+  </nav>
+
+  <main>
+
+    <!-- OVERVIEW -->
+
+    <section id="home" class="page active">
+      <h1>Welcome to SafeHer</h1>
+
+      <p>
+        Understand your surroundings and keep a record of your journey.
+      </p>
+
+      <div class="cards">
+
+        <article>
+          <small>LOCATION</small>
+          <h2 id="locstatus">Not shared</h2>
+          <p>Enable location when tracking</p>
+        </article>
+
+        <article>
+          <small>TRACKING</small>
+          <h2 id="trackstatus">Off</h2>
+          <p>Browser demo tracking</p>
+        </article>
+
+        <article>
+          <small>LIGHTING DATA</small>
+          <h2>6 segments</h2>
+          <p>Illustrative sample dataset</p>
+        </article>
+
+        <article>
+          <small>CONNECTIVITY</small>
+          <h2 id="conn">—</h2>
+          <p>Browser connection status</p>
+        </article>
+
+      </div>
+
+      <div class="panel">
+        <h2>Surrounding illumination</h2>
+
+        <div id="miniMap" class="map mini"></div>
+
+        <p class="legend">
+          🟡 Well-lit　 ▪ Poorly lit　 🔹 Unknown
+        </p>
+
+        <button data-goto="map">Open full map</button>
+      </div>
+
+      <div class="panel">
+        <h2>Safety checklist</h2>
+
+        <p>✓ Enable location only when needed</p>
+        <p>✓ Choose a trusted guardian</p>
+        <p>! Alerts require an available communication network</p>
+      </div>
+    </section>
+
+
+    <!-- ILLUMINATION MAP -->
+
+    <section id="map" class="page">
+
+      <h1>360° Illumination Map</h1>
+
+      <p>
+        Lighting classifications across the visible area,
+        not just your route.
+      </p>
+
+      <div class="maprow">
+
+        <div id="mainMap" class="map"></div>
+
+        <aside class="panel">
+
+          <h2>Lighting information</h2>
+
+          <p>Well-lit: <b id="lit">—</b></p>
+          <p>Poorly lit: <b id="dark">—</b></p>
+          <p>Unknown: <b id="unknown">—</b></p>
+
+          <p class="muted">
+            Unknown does not mean dark or unsafe.
+          </p>
+
+          <button id="locate">◎ Use my location</button>
+          <button id="refresh">Refresh data</button>
+
+          <hr>
+
+          <p>Blue route = travelled (illustrative)</p>
+          <p>Red route = remaining (illustrative)</p>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+
+    <!-- LIVE TRACKING -->
+
+    <section id="tracking" class="page">
+
+      <h1>Live Tracking</h1>
+
+      <p>
+        Browser location tracking while this page remains open.
+      </p>
+
+      <div class="panel">
+
+        <button id="start">Start tracking</button>
+
+        <button id="stop" disabled>Stop tracking</button>
+
+        <p id="trackmsg">Tracking is off.</p>
+
+        <p>
+          Latitude: <b id="lat">—</b>
+          Longitude: <b id="lng">—</b>
+        </p>
+
+        <p>
+          Recorded points: <b id="count">0</b>
+        </p>
+
+        <div id="trackMap" class="map mini"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RISK MONITOR -->
+
+    <section id="risk" class="page">
+
+      <h1>Risk Monitor</h1>
+
+      <p>
+        Rule-based monitoring during an active tracking session.
+      </p>
+
+      <div class="panel">
+
+        <h2>Prolonged-stop detection</h2>
+
+        <p>
+          SafeHer checks whether your GPS position remains
+          nearly unchanged for an extended period.
+        </p>
+
+        <label for="stopThreshold">
+          Alert after how many minutes?
+        </label>
+
+        <input
+          id="stopThreshold"
+          type="number"
+          min="1"
+          max="60"
+          value="2"
+        >
+
+        <p id="riskStatus">
+          Waiting for GPS tracking...
+        </p>
+
+        <p id="stopDuration">
+          Stationary duration: 0 minutes
+        </p>
+
+        <button id="resetRisk">
+          Reset warning
+        </button>
+
+        <p class="muted">
+          A prolonged stop is only a potential risk signal.
+          It does not confirm that someone is in danger.
+        </p>
+
+      </div>
+
+      <div class="panel">
+
+        <h2>Additional risk signals</h2>
+
+        <p>○ Route deviation — planned</p>
+        <p>○ Repeated low-connectivity locations — planned</p>
+        <p>○ Low battery warning — planned</p>
+
+        <p class="muted">
+          These additional detection features are not active yet.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- MOVEMENT HISTORY -->
+
+    <section id="history" class="page">
+
+      <h1>Movement History</h1>
+
+      <div class="panel">
+
+        <button id="clear">Clear session history</button>
+
+        <div class="tablewrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>Accuracy</th>
+              </tr>
+            </thead>
+
+            <tbody id="rows">
+              <tr>
+                <td colspan="4">No points recorded.</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p class="muted">
+          Session memory only; reload clears this history.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- GUARDIAN -->
+
+    <section id="guardian" class="page">
+
+      <h1>Guardian Space</h1>
+
+      <div class="panel">
+
+        <label for="gname">Guardian name</label>
+
+        <input
+          id="gname"
+          placeholder="Trusted contact name"
+        >
+
+        <label for="gphone">Phone number</label>
+
+        <input
+          id="gphone"
+          placeholder="+91..."
+          type="tel"
+        >
+
+        <label for="share">Sharing preference</label>
+
+        <select id="share">
+
+          <option>Only during an active journey</option>
+
+          <option>Only when I trigger an alert</option>
+
+          <option>While tracking is enabled</option>
+
+        </select>
+
+        <button id="saveg">Save on this page</button>
+
+        <p id="gmsg" class="muted"></p>
+
+        <p class="muted">
+          This prototype does not send live location,
+          SMS, calls or push notifications.
+          Production requires authenticated consent-based
+          sharing and secure delivery.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- COMMUNITY REPORTS -->
+
+    <section id="reports" class="page">
+
+      <h1>Community Lighting Reports</h1>
+
+      <div class="columns">
+
+        <div class="panel">
+
+          <h2>Submit a report</h2>
+
+          <label for="rtype">Condition</label>
+
+          <select id="rtype">
+
+            <option value="poorly_lit">
+              Poorly lit / broken streetlight
+            </option>
+
+            <option value="well_lit">
+              Well-lit
+            </option>
+
+            <option value="unknown">
+              Not sure
+            </option>
+
+          </select>
+
+          <label for="rlat">Latitude</label>
+
+          <input
+            id="rlat"
+            type="number"
+            step="any"
+            placeholder="12.9716"
+          >
+
+          <label for="rlng">Longitude</label>
+
+          <input
+            id="rlng"
+            type="number"
+            step="any"
+            placeholder="77.5946"
+          >
+
+          <label for="note">Observation</label>
+
+          <textarea
+            id="note"
+            placeholder="What did you observe?"
+          ></textarea>
+
+          <button id="submit">Submit report</button>
+
+          <p id="rmsg" class="muted"></p>
+
+        </div>
+
+        <div class="panel">
+
+          <h2>Submitted reports</h2>
+
+          <div id="reportlist">
+            No reports yet.
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <footer>
+      SafeHer student prototype · Not an emergency service ·
+      Do not rely on this demo for personal safety.
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>
