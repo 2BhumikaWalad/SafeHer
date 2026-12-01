@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17243a">
+<title>SafeHer — Safety Companion Prototype</title>
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div><strong>♥ SafeHer</strong><small>Connectivity-resilient safety companion</small></div><span id="network">Checking connection…</span></header>
+<div class="shell">
+<nav id="nav">
+<button class="active" data-page="overview">Overview</button>
+<button data-page="map">360° Illumination Map</button>
+<button data-page="tracking">Live Tracking</button>
+<button data-page="risk">Risk Monitor</button>
+<button data-page="history">Movement History</button>
+<button data-page="guardian">Guardian</button>
+<button data-page="reports">Community Reports</button>
+</nav>
+<main>
+<section id="overview" class="page active">
+<h1>Welcome to SafeHer</h1><p class="muted">A student-built safety companion prototype. It is not an emergency service.</p>
+<div class="cards">
+<article><small>LOCATION</small><h2 id="locationState">Not shared</h2></article>
+<article><small>TRACKING</small><h2 id="trackingState">Off</h2></article>
+<article><small>NETWORK</small><h2 id="networkState">—</h2></article>
+<article><small>BATTERY</small><h2 id="batteryState">Unavailable</h2></article>
+</div>
+<div class="panel"><h2>Surrounding illumination</h2><div id="miniMap" class="map mini"></div><p class="legend">🟡 Well-lit · ▪ Poorly lit · 🔹 Unknown</p><button data-go="map">Open map</button></div>
+<div class="panel"><h2>Emergency actions</h2><p>Use SOS only in a real emergency. This demo records the alert locally; it does not contact emergency services.</p><button class="danger" id="sosOverview">Record SOS alert</button><span id="sosMessage" class="status"></span></div>
+</section>
+<section id="map" class="page"><h1>360° Illumination Map</h1><p class="muted">Map classifications are illustrative. Unknown means no verified data, not darkness.</p>
+<div class="maprow"><div id="mainMap" class="map"></div><aside class="panel"><h2>Visible sample segments</h2><p>Well-lit: <b id="lit">0</b></p><p>Poorly lit: <b id="dark">0</b></p><p>Unknown: <b id="unknown">0</b></p><button id="locate">◎ Use my location</button><button id="refresh">Refresh map data</button><p class="muted">Blue = your recorded travelled path. Pink = illustrative remaining segment only; no route planner is connected.</p></aside></div>
+</section>
+<section id="tracking" class="page"><h1>Live GPS Tracking</h1><p class="muted">Requires HTTPS or localhost and location permission. Tracking stops if the page/browser is suspended or closed.</p>
+<div class="panel"><button id="start">Start tracking</button> <button id="stop" disabled>Stop tracking</button><p id="trackMessage">Tracking is off.</p><p>Latitude: <b id="lat">—</b> · Longitude: <b id="lng">—</b></p><p>Accuracy: <b id="accuracy">—</b> · Recorded points: <b id="pointCount">0</b></p><div id="trackMap" class="map mini"></div></div>
+</section>
+<section id="risk" class="page"><h1>Risk Monitor</h1><p class="muted">Rule-based signals are prompts to check in, not proof of danger.</p>
+<div class="panel"><h2>Prolonged stop</h2><label>Trigger after minutes <input id="stopMinutes" type="number" min="1" max="60" value="5"></label><p id="stopState">Waiting for tracking.</p><p id="stopElapsed">Stationary duration: 0 min</p><button id="resetRisk">Reset stop timer</button></div>
+<div class="panel"><h2>Route deviation</h2><p>Set a planned destination route using a real routing service in a future integration. This version does not claim to detect deviation without a route.</p><p id="deviationState">Not configured</p></div>
+<div class="panel"><h2>Check-in</h2><p>If a warning appears, confirm you are okay or record an SOS alert.</p><button id="checkin">I'm okay — record check-in</button> <button class="danger" id="sosRisk">Record SOS alert</button><p id="riskAlert" class="status"></p></div>
+</section>
+<section id="history" class="page"><h1>Movement History</h1><div class="panel"><p>Points are saved to the local server when online and queued in this browser while offline.</p><button id="syncHistory">Sync offline points</button> <button id="clearHistory">Clear server history</button><p id="historyMessage" class="status"></p><div class="tablewrap"><table><thead><tr><th>Time</th><th>Latitude</th><th>Longitude</th><th>Accuracy</th></tr></thead><tbody id="historyRows"><tr><td colspan="4">No points loaded.</td></tr></tbody></table></div></div></section>
+<section id="guardian" class="page"><h1>Guardian</h1><div class="panel"><p>Save a trusted contact locally on the server. This prototype does not send live location or messages to this contact.</p><label>Name<input id="guardianName" maxlength="100"></label><label>Phone<input id="guardianPhone" type="tel" maxlength="20" placeholder="+91…"></label><label class="check"><input id="guardianConsent" type="checkbox"> I have permission to store and use this person's contact details.</label><button id="saveGuardian">Save guardian</button> <button id="deleteGuardian" class="secondary">Delete guardian</button><p id="guardianMessage" class="status"></p></div></section>
+<section id="reports" class="page"><h1>Community Lighting Reports</h1><div class="columns"><div class="panel"><h2>Submit observation</h2><label>Lighting<select id="reportType"><option value="poorly_lit">Poorly lit / broken light</option><option value="well_lit">Well-lit</option><option value="unknown">Not sure</option></select></label><label>Latitude<input id="reportLat" type="number" step="any"></label><label>Longitude<input id="reportLng" type="number" step="any"></label><label>Observation<textarea id="reportNote" maxlength="500"></textarea></label><button id="fillLocation">Use current location</button> <button id="submitReport">Submit report</button><p id="reportMessage" class="status"></p></div><div class="panel"><h2>Submitted reports</h2><div id="reportList">Loading…</div></div></div></section>
+<footer>SafeHer academic prototype · Not an emergency service · Sample lighting data is not verified.</footer>
+</main></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/static/app.js"></script>
+</body></html>

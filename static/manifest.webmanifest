@@ -1,0 +1,9 @@
+{
+  "name": "SafeHer Safety Companion",
+  "short_name": "SafeHer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#17243a",
+  "icons": []
+}
